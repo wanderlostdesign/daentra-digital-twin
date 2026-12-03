@@ -54,7 +54,17 @@ a { color: inherit; }
 .hero .lede { font-size: clamp(18px, 2vw, 21px); color: var(--muted); max-width: 640px; margin: 0 auto 28px; }
 .hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 .hero-media { margin: 0 auto; max-width: 1600px; }
-.hero .wrap { margin-top: clamp(-90px, -5.5vw, -16px); position: relative; }
+/* Scroll-driven scan: the sticky stage holds the live diorama while the section scrolls past. */
+.scrolly { height: 280vh; position: relative; }
+.scrolly-stick { position: sticky; top: 64px; height: calc(100vh - 64px); overflow: hidden; }
+.scrolly-stick canvas, .scrolly-fallback { width: 100%; height: 100%; display: block; object-fit: contain; }
+.scan-hud { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; font: 600 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--cyan-deep); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; white-space: nowrap; }
+.scan-track { width: 120px; height: 6px; background: var(--wash); border-radius: 3px; overflow: hidden; }
+.scan-track i { display: block; height: 100%; width: 0; background: var(--cyan-deep); }
+.no-webgl .scrolly { height: auto; }
+.no-webgl .scrolly-stick { position: static; height: auto; }
+.no-webgl .scan-hud { display: none; }
+.hero .wrap { margin-top: 8px; position: relative; }
 .hero .caption { margin: 0 0 22px; }
 .hero-media video, .hero-media img { width: 100%; height: auto; }
 .caption { font: 13px/1.5 var(--mono); color: var(--muted); text-align: center; margin-top: 4px; }

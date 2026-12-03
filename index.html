@@ -28,12 +28,18 @@
 
 <main>
   <section class="hero">
-    <div class="hero-media">
-      <video class="pixel" autoplay muted loop playsinline poster="assets/hero-poster.png" aria-label="A Daentra camera scans an operating room mid-surgery and turns it into a digital twin with live data tags">
-        <source src="assets/hero.mp4" type="video/mp4" />
-        <img class="pixel" src="assets/hero.gif" alt="An operating room being scanned into its digital twin" />
-      </video>
-          </div>
+    <div class="scrolly" id="scrolly">
+      <div class="scrolly-stick">
+        <canvas id="stage" class="pixel" aria-label="A Daentra camera scans an operating room mid-surgery into its digital twin as you scroll"></canvas>
+        <video class="pixel scrolly-fallback" id="fallback" muted loop playsinline poster="assets/hero-poster.png" hidden>
+          <source src="assets/hero.mp4" type="video/mp4" />
+        </video>
+        <div class="scan-hud" aria-hidden="true">
+          <span id="scan-label">Scroll to scan the room</span>
+          <span class="scan-track"><i id="scan-bar"></i></span>
+        </div>
+      </div>
+    </div>
     <div class="wrap">
       <p class="caption">One room, mid-operation, scanned by a Daentra camera. Now picture every room in the building.</p>
       <span class="eyebrow">The Daentra digital twin</span>
@@ -254,5 +260,8 @@
 </footer>
 
 <script src="scenarios.js"></script>
+<script>window.__DIORAMA_EMBED = true;</script>
+<script src="assets/twin.js"></script>
+<script src="scroll-scan.js"></script>
 </body>
 </html>
