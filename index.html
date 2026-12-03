@@ -21,24 +21,20 @@
       <a href="#how">How it works</a>
       <a href="#anything">Test anything</a>
       <a href="#agents">AI agents</a>
-            <a class="btn btn-primary" href="demo.html">See the demo →</a>
+      <a href="explore.html">Explore the scan</a>
+            <a class="btn btn-primary" href="demo/">See the demo →</a>
     </nav>
   </div>
 </header>
 
 <main>
   <section class="hero">
-    <div class="scrolly" id="scrolly">
-      <div class="scrolly-stick">
-        <canvas id="stage" class="pixel" aria-label="A Daentra camera scans an operating room mid-surgery into its digital twin as you scroll"></canvas>
-        <video class="pixel scrolly-fallback" id="fallback" muted loop playsinline poster="assets/hero-poster.png" hidden>
-          <source src="assets/hero.mp4" type="video/mp4" />
-        </video>
-        <div class="scan-hud" aria-hidden="true">
-          <span id="scan-label">Scroll to scan the room</span>
-          <span class="scan-track"><i id="scan-bar"></i></span>
-        </div>
-      </div>
+    <div class="hero-stage">
+      <canvas id="stage" class="pixel" aria-label="A Daentra camera scans an operating room mid-surgery into its digital twin"></canvas>
+      <video class="pixel hero-fallback" id="fallback" muted loop playsinline poster="assets/hero-poster.png" hidden>
+        <source src="assets/hero.mp4" type="video/mp4" />
+      </video>
+      <a class="explore-pill" href="explore.html">Explore the scan →</a>
     </div>
     <div class="wrap">
       <p class="caption">One room, mid-operation, scanned by a Daentra camera. Now picture every room in the building.</p>
@@ -46,7 +42,7 @@
       <h1>Your whole clinic, <em>as a digital twin.</em></h1>
       <p class="lede">We take the camera data Daentra already captures and turn it into a living digital twin of the entire clinic. Find what's slowing you down today, then test any new idea, layout or machine in the twin before it ever touches a patient.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="demo.html">See the demo →</a>
+        <a class="btn btn-primary" href="demo/">See the demo →</a>
         <a class="btn btn-ghost" href="#how">How it works</a>
       </div>
     </div>
@@ -247,7 +243,7 @@
     <div class="wrap">
       <h2>Don't guess. Test it in the twin.</h2>
       <p>See an early version of Daentra running on a scanned room.</p>
-      <a class="btn btn-primary" href="demo.html">Open the demo →</a>
+      <a class="btn btn-primary" href="demo/">Open the demo →</a>
     </div>
   </section>
 </main>
@@ -260,8 +256,16 @@
 </footer>
 
 <script src="scenarios.js"></script>
-<script>window.__DIORAMA_EMBED = true;</script>
+<script>window.__DIORAMA_STATIC = true;</script>
 <script src="assets/twin.js"></script>
-<script src="scroll-scan.js"></script>
+<script>
+  // No WebGL: show the rendered loop instead.
+  if (!window.__diorama) {
+    document.getElementById('stage').hidden = true;
+    const v = document.getElementById('fallback');
+    v.hidden = false;
+    v.play().catch(() => {});
+  }
+</script>
 </body>
 </html>

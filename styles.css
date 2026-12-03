@@ -54,16 +54,11 @@ a { color: inherit; }
 .hero .lede { font-size: clamp(18px, 2vw, 21px); color: var(--muted); max-width: 640px; margin: 0 auto 28px; }
 .hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 .hero-media { margin: 0 auto; max-width: 1600px; }
-/* Scroll-driven scan: the sticky stage holds the live diorama while the section scrolls past. */
-.scrolly { height: 280vh; position: relative; }
-.scrolly-stick { position: sticky; top: 64px; height: calc(100vh - 64px); overflow: hidden; }
-.scrolly-stick canvas, .scrolly-fallback { width: 100%; height: 100%; display: block; object-fit: contain; }
-.scan-hud { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; font: 600 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--cyan-deep); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; white-space: nowrap; }
-.scan-track { width: 120px; height: 6px; background: var(--wash); border-radius: 3px; overflow: hidden; }
-.scan-track i { display: block; height: 100%; width: 0; background: var(--cyan-deep); }
-.no-webgl .scrolly { height: auto; }
-.no-webgl .scrolly-stick { position: static; height: auto; }
-.no-webgl .scan-hud { display: none; }
+/* Hero: the live diorama plays its loop; it takes no input, so the page scrolls normally over it. */
+.hero-stage { position: relative; height: min(calc(100vh - 64px), 56.25vw); min-height: 300px; }
+.hero-stage canvas, .hero-fallback { width: 100%; height: 100%; display: block; object-fit: contain; }
+.explore-pill { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); font: 600 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--cyan-deep); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 11px 16px; text-decoration: none; white-space: nowrap; }
+.explore-pill:hover { border-color: var(--cyan-deep); }
 .hero .wrap { margin-top: 8px; position: relative; }
 .hero .caption { margin: 0 0 22px; }
 .hero-media video, .hero-media img { width: 100%; height: auto; }
@@ -182,3 +177,14 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 }
 
 @media (max-width: 980px) { .nav-links a[href^="#"] { display: none; } }
+
+/* Explore page: a full-height stage you orbit and scrub. */
+.explore { display: flex; flex-direction: column; height: calc(100vh - 64px); }
+.explore-stage { position: relative; flex: 1; min-height: 0; background: #fff; }
+.explore-stage canvas { width: 100%; height: 100%; display: block; outline: none; cursor: grab; touch-action: none; }
+.explore-stage canvas:active { cursor: grabbing; }
+.explore-hint { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); font: 12px/1 var(--mono); color: var(--muted); background: rgba(255,255,255,.9); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; white-space: nowrap; pointer-events: none; }
+.explore-bar { display: flex; align-items: center; gap: 16px; padding: 14px 24px; border-top: 1px solid var(--line); background: #fff; flex-wrap: wrap; }
+.explore-bar .btn { padding: 10px 16px; font-size: 14px; }
+.explore-bar label { font: 600 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--cyan-deep); min-width: 190px; }
+.explore-bar input[type=range] { flex: 1; min-width: 180px; accent-color: var(--cyan-deep); }

@@ -3,9 +3,16 @@
 Static site for GitHub Pages. No build step.
 
 - `index.html`: overview (the idea, the dental-camera foundation, test anything, AI agents)
-- `demo.html`: demo page. Mount the product into `#app` and its controls into `#controls`
+- `explore.html`: the scan on its own page. Drag to orbit, scrub the slider or press Play
+- `demo/`: the product UI, a static build of `clear-standard/web` that calls the team API on walden (Tailscale). Visitors who aren't on the tailnet get the recorded answers, labelled offline. `demo.html` redirects here
 - `scenarios.js`: the "Infinite applications" explorer. All figures are illustrative
+- `assets/twin.js`: the live diorama, built from `../or-digital-twin` (`npm run build -- --minify`, copy `dist/app.js`)
 - `assets/`: hero loop (MP4, GIF fallback) rendered from `../or-digital-twin`
 
 Publish: push to GitHub, then Settings → Pages → Deploy from branch → `main` / root.
 Preview locally: `python3 -m http.server 4190` and open http://localhost:4190
+
+Rebuild the demo (from `clear-standard/web`):
+
+    NEXT_PUBLIC_BASE_PATH=/daentra-digital-twin/demo NEXT_PUBLIC_API_BASE=https://walden.smelt-census.ts.net:8443 NEXT_PUBLIC_USE_FIXTURES=0 npm run build
+    rm -rf ../../clinic-twin-site/demo && cp -R out ../../clinic-twin-site/demo
