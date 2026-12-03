@@ -14,5 +14,5 @@ Preview locally: `python3 -m http.server 4190` and open http://localhost:4190
 
 Rebuild the demo (from `clear-standard/web`):
 
-    NEXT_PUBLIC_BASE_PATH=/daentra-digital-twin/demo NEXT_PUBLIC_API_BASE=https://walden.smelt-census.ts.net:8443 NEXT_PUBLIC_USE_FIXTURES=0 npm run build
+    NEXT_PUBLIC_HOME_URL=../ NEXT_PUBLIC_BASE_PATH=/daentra-digital-twin/demo NEXT_PUBLIC_API_BASE=https://walden.smelt-census.ts.net:8443 NEXT_PUBLIC_USE_FIXTURES=0 npm run build
     rm -rf ../../clinic-twin-site/demo && cp -R out ../../clinic-twin-site/demo
