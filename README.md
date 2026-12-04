@@ -3,6 +3,7 @@
 Static site for GitHub Pages. No build step.
 
 - `index.html`: overview (the idea, the dental-camera foundation, test anything, AI agents)
+- `scenarios.html`: "Test anything": the scenario timelapse (AI testing 10,000 what-ifs in the twin), live from `assets/lab.js` with `assets/scenarios.mp4` as fallback. Built from `../or-digital-twin` (`npm run build -- --minify`, copy `dist/lab.js`)
 - `explore.html`: the scan on its own page. Drag to orbit, scrub the slider or press Play
 - `demo/`: the product UI, a static build of `clear-standard/web` that calls the team API on walden (Tailscale). Visitors who aren't on the tailnet get the recorded answers, labelled offline. `demo.html` redirects here
 - `scenarios.js`: the "Infinite applications" explorer. All figures are illustrative
