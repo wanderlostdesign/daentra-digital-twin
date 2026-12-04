@@ -200,3 +200,4 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 .lab-stage [hidden] { display: none; }
 .lab-foot { text-align: center; padding: 8px 24px 72px; }
 .lab-foot .caption { margin: 0 0 20px; }
+.lab-stage video:not([hidden]) { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: contain; }
